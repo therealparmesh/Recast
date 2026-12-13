@@ -1,0 +1,18 @@
+[tools]
+swiftlint = "0.65.1"
+
+[tasks.run]
+description = "Build a debug copy of the app and open it"
+run = ["pkill -x Recast || true", "script/bundle.sh debug", "open dist/Recast.app"]
+
+[tasks.test]
+description = "Run the tests"
+run = "swift test"
+
+[tasks.lint]
+description = "Lint with SwiftLint"
+run = "swiftlint"
+
+[tasks.app]
+description = "Build a release copy of the app in dist/"
+run = "script/bundle.sh release"
