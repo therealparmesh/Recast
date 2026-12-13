@@ -12,7 +12,7 @@ later and updates itself.
 
 ## Usage
 
-Drop files on the window, or click **Choose Files…**, then click **Convert**.
+Drop files on the window, or click **Add Files…**, then click **Convert**.
 
 | Input                                 | Output                                              |
 | ------------------------------------- | --------------------------------------------------- |

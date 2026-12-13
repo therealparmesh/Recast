@@ -47,7 +47,7 @@ enum ConversionError: LocalizedError {
         switch self {
         case .unreadable: "Can’t read this file. It may be damaged."
         case .writeFailed: "Can’t save the converted file. Check that you can write to the folder."
-        case .incompatibleVideo: "This video can’t be converted to H.264 MP4."
+        case .incompatibleVideo: "Can’t convert this video to H.264 MP4."
         }
     }
 }

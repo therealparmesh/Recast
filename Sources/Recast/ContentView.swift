@@ -14,10 +14,6 @@ struct ContentView: View {
         .disabled(model.isWorking)
         .safeAreaInset(edge: .bottom, spacing: 0) { footer }
         .navigationSubtitle(subtitle)
-        .toolbar {
-            Button("Add Files…", systemImage: "plus", action: model.pickFiles)
-                .disabled(model.isWorking)
-        }
     }
 
     private var subtitle: String {
@@ -49,9 +45,9 @@ struct ContentView: View {
                 ContentUnavailableView {
                     Label("Drop Photos and Videos", systemImage: "photo.on.rectangle.angled")
                 } description: {
-                    Text("HEIC photos become JPEG or PNG.\nHEVC and ProRes videos become H.264 MP4.")
+                    Text("HEIC and HEIF photos become JPEG or PNG.\nHEVC and ProRes videos become H.264 MP4.")
                 } actions: {
-                    Button("Choose Files…", action: model.pickFiles)
+                    Button("Add Files…", action: model.pickFiles)
                 }
             }
         }
@@ -75,17 +71,17 @@ struct ContentView: View {
             }
             .pickerStyle(.segmented)
 
-            if model.format == .jpeg {
-                LabeledContent("JPEG quality") {
-                    Slider(value: $model.jpegQuality, in: 0.1...1)
-                        .labelsHidden()
-                        .frame(maxWidth: 200)
-                    Text(model.jpegQuality, format: .percent.precision(.fractionLength(0)))
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
-                        .frame(width: 40, alignment: .trailing)
-                }
+            LabeledContent("JPEG quality") {
+                Slider(value: $model.jpegQuality, in: 0.1...1)
+                    .labelsHidden()
+                    .frame(maxWidth: 200)
+                Text(model.jpegQuality, format: .percent.precision(.fractionLength(0)))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                    .frame(width: 40, alignment: .trailing)
             }
+            .disabled(model.format != .jpeg)
+            .opacity(model.format == .jpeg ? 1 : 0.45)
 
             LabeledContent("Save to") {
                 Menu {
@@ -99,7 +95,7 @@ struct ContentView: View {
                     }
                 }
                 .fixedSize()
-                .help(model.destination?.path(percentEncoded: false) ?? "Each file is saved beside its original")
+                .help(model.destination?.path(percentEncoded: false) ?? "Save converted files next to the originals")
             }
         }
         .formStyle(.grouped)
@@ -129,9 +125,8 @@ struct ContentView: View {
                     .keyboardShortcut(.cancelAction)
                     .disabled(model.isCancelling)
             } else {
-                if model.hasCustomSettings {
-                    Button("Restore Defaults", action: model.restoreDefaults)
-                }
+                Button("Restore Defaults", action: model.restoreDefaults)
+                    .disabled(!model.hasCustomSettings)
                 Button("Convert", action: model.convert)
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
